@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Prompt: Logo Pop-Ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident studio cheat sheet, made to be used on a phone before every edit.
+   IDEA: a printed production card pinned above an editing desk.
+   PICTURE: the prompt itself, large, with one big Copy button.
+   COLOUR and TYPE: white, emerald block, pale pink block, black; Schibsted Grotesk.
+   LAYOUT: header block, then "change these" card beside the prompt, stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#f2f5f3);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a1d26);--card:light-dark(#f6f7f6,#0b2219);--line:light-dark(#e3e6e4,#17342a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{background:var(--em);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.top p{margin:0;max-width:62ch;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.side{background:var(--pink);padding:24px;border-radius:18px}
+.side h2,.main h2{font-size:20px;margin:0 0 10px;font-weight:800}
+.side ol{margin:0;padding-inline-start:20px}.side li{margin:6px 0}
+.side .ways{margin-top:18px;font-size:15px}
+.main{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.bar h2{margin:0}
+button{font:800 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+pre{margin:0;padding:20px;overflow-x:auto;white-space:pre-wrap;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+mark{background:#ffe066;color:#000;border-radius:4px;padding:0 3px}
+.note{font-size:13px;opacity:.8;margin-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Reel prompt: logo pop-ups, cinematic</h1>
+<p>Clyde's reusable editing prompt for talking-head reels where each tool's logo pops in as it's named. Change the highlighted parts, then paste it into Claude with your video.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<aside class="side">
+<h2>Change these each time</h2>
+<ol>
+<li>Your video file</li>
+<li>The tool list and logo files</li>
+<li>The pop-up lines</li>
+<li>The script</li>
+<li>The file name</li>
+</ol>
+<div class="ways">
+<h2>Two ways to use it</h2>
+<p><strong>In this Claude chat:</strong> upload your video, then paste the prompt.</p>
+<p><strong>In Claude Code on your computer:</strong> paste the prompt and drag your video in where it says.</p>
+</div>
+</aside>
+
+<section class="main">
+<div class="bar"><h2>The prompt</h2><button id="copy" type="button">Copy prompt</button></div>
+<pre id="p">Here is my raw vertical talking-head video, recorded in Riverside: <mark>[DRAG VIDEO FILE HERE]</mark>
+
+Turn it into a finished Instagram Reel: "<mark>5 AI tools I use</mark>." Make it HIGH-ENERGY and CINEMATIC, in the fast, punchy, bold-caption style of top business creators. Copy the style only, never anyone's words, footage or music.
+
+Use only free tools. Do NOT use any paid AI service or anything that spends credits. Do not post or schedule anything anywhere. Don't ask me any questions. Make the best choice yourself and tell me what you chose at the end.
+
+STEP 1: CLEAN THE FOOTAGE
+- Cut out every pause, breath gap, stumble, mistake and retake. When I said a line more than once, keep the LAST clean take. It should feel tight and fast, with no dead air at all.
+- Transcribe the audio with a free tool, so you know the exact moment I say each word.
+- If the video looks washed out or too bright (phones and some apps record in an HDR format), convert it to normal color so it looks right on Instagram.
+- Slightly boost contrast and color so it looks rich and cinematic, not flat. Keep my skin tones natural.
+
+STEP 2: THE LOGOS
+Tools, in the order I say them:
+<mark>1. Claude
+2. ChatGPT
+3. Grok
+4. Grokbot
+5. Perplexity</mark>
+
+Where to get them: download the free npm package "@lobehub/icons-static-svg" and use these files from its icons folder:
+<mark>- Claude = claude-color.svg
+- ChatGPT = openai.svg
+- Grok = grok.svg
+- Grokbot = grokbot.svg
+- Perplexity = perplexity-color.svg</mark>
+If any of those can't be found, use the official logo from that company's own website. If you still can't find one, show the tool's name on the same white card.
+
+How the logos look and move:
+- Each logo sits on a white rounded card with a soft white glow and a soft shadow underneath, so it pops off any background.
+- The moment I say a tool's name, its card pops in with a bounce (grows bigger than full size, then settles, in about a quarter second) and a quick wiggle as it lands.
+- As each card lands, give it a quick white light flash or shine sweep across it.
+- The cards build a row across the frame, ABOVE my head, one joining as I say each name. Size the cards so they all fit with even spacing. Never cover my face.
+- After the last tool, all cards stay up together for a beat, then slide up and out together on the next line.
+
+STEP 3: TEXT POP-UPS
+Show each pop-up when I start that line and keep it up until the next one appears.
+<mark>1. When I say "Here are the 5 AI tools": 5 AI TOOLS I USE (on screen from the very first frame)
+2. When I say "Claude is my writer": MY WRITER ✍️
+3. When I say "ChatGPT is my brainstorm": MY BRAINSTORM PARTNER
+4. When I say "Grok tells me": WHAT'S TRENDING NOW
+5. When I say "Grokbot is my": [GROKBOT POP-UP, 5 WORDS MAX]
+6. When I say "And Perplexity": MY RESEARCHER 🔎
+7. When I say "Stop looking for one tool": ONE TOOL? NO. A TEAM.
+8. When I say "Comment CATALYST": COMMENT "CATALYST" 👇</mark>
+
+Style:
+- White rounded box, black extra-bold text, near the top of the frame (about 12–15% down), centered, in the SAME spot every time.
+- Keep it clear of my face and of Instagram's buttons on the right side and bottom.
+- Big enough to read on a phone. Emojis must show in full color, not as empty boxes. If color emojis can't be shown, leave the emoji out.
+
+STEP 4: CINEMATIC MOTION
+- Frame 1: the hook text is already on screen, with a fast punch-in zoom on my face during the first half second.
+- Every new line gets a zoom cut, switching between normal framing and about 12% tighter, so the picture never sits still.
+- A quick white flash frame (2–3 frames) on the cut between the logo section and the big moment.
+- The biggest moment lands with a hard punch-in and a short camera shake.
+- The keyword box lands with a small shake, then gently pulses (grows a little and shrinks back) until the end.
+- Keep motion smooth, not choppy. Every animation should feel snappy and confident.
+
+STEP 5: SOUND
+- NO music.
+- My voice is clear, loud and even (similar volume to other Reels).
+- Add a soft, short "pop" sound under each logo landing and a light "whoosh" on the flash cut. Make these sounds yourself with free tools (no downloads from paid sound sites). Keep them quiet, under my voice, never louder than me.
+
+THE SCRIPT (for matching)
+<mark>"Here are the 5 AI tools I use every single week… and what each one is for.
+Claude is my writer. It helps me sound like me.
+ChatGPT is my brainstorm partner. Ideas, images, all of it.
+Grok tells me what's trending right now.
+[GROKBOT LINE]
+And Perplexity is my researcher. It shows me where every answer comes from.
+Stop looking for one tool to do it all. Build a team.
+Comment CATALYST and I'll show you how I use all five."</mark>
+
+EXPORT
+- 9:16 vertical, 1080x1920, 30 frames per second, MP4, ready for Instagram Reels.
+- Save it as <mark>five-ai-tools-reel</mark>.mp4 in a folder called "Reels" (on my Desktop if you're on my computer). Create the folder if it isn't there.
+- When you're done, tell me where it's saved, how long it is, which logo file you used for each tool, and every choice you made.</pre>
+</section>
+</div>
+<div class="wrap"><p class="note">Highlighted parts change for each reel. Everything else stays the same, and that's what gives your reels one look.</p></div>
+</main>
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{
+  const t=document.getElementById('p').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('p'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+  setTimeout(()=>{b.textContent='Copy prompt'},2200);
+});
+}
+</script>
+</body>
+</html>
