@@ -1,0 +1,103 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lato Black,46,&H00EFF6F8,&H0062DFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,4.0,2.0,2,60,60,48,1
+Style: Hook,Lato Black,38,&H00EFF6F8,&H0062DFFF,&H00703F12,&H00000000,0,0,0,0,100,100,1.5,0,3,14.0,0,8,40,40,26,1
+Style: Sub,Lato Black,20,&H0062DFFF,&H0062DFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,2.5,1.0,8,40,40,94,1
+Style: Verse,Lato,25,&H00EFF6F8,&H00EFF6F8,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Ref,Lato Black,20,&H0062DFFF,&H0062DFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,7,0,0,0,1
+Style: Box,Lato,10,&H00703F12,&H00703F12,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:29.04,Hook,,0,0,0,,{\fad(300,300)}YOUR WILL {\c&H0062DFFF}BEFORE{\c&H00EFF6F8} YOUR WANTS
+Dialogue: 2,0:00:00.30,0:00:29.04,Sub,,0,0,0,,{\fad(300,300)}WHY THE LORD'S PRAYER HAS AN ORDER
+Dialogue: 1,0:00:03.10,0:00:09.60,Box,,0,0,0,,{\fad(300,300)}{\pos(890,150)\alpha&H28&\p1}m 0 0 l 350 0 l 350 215 l 0 215
+Dialogue: 1,0:00:03.10,0:00:09.60,Box,,0,0,0,,{\fad(300,300)}{\pos(890,150)\c&H0062DFFF\p1}m 0 0 l 6 0 l 6 215 l 0 215
+Dialogue: 2,0:00:03.10,0:00:09.60,Verse,,0,0,0,,{\fad(300,300)}{\pos(916,168)}“Your kingdom come.\NYour will be done\Non earth as it is in heaven.\NGive us this day\Nour daily bread.”
+Dialogue: 2,0:00:03.10,0:00:09.60,Ref,,0,0,0,,{\fad(300,300)}{\pos(916,325)}MATTHEW 6:10–11 (NKJV)
+Dialogue: 1,0:00:21.70,0:00:29.04,Box,,0,0,0,,{\fad(300,300)}{\pos(890,150)\alpha&H28&\p1}m 0 0 l 350 0 l 350 215 l 0 215
+Dialogue: 1,0:00:21.70,0:00:29.04,Box,,0,0,0,,{\fad(300,300)}{\pos(890,150)\c&H0062DFFF\p1}m 0 0 l 6 0 l 6 215 l 0 215
+Dialogue: 2,0:00:21.70,0:00:29.04,Verse,,0,0,0,,{\fad(300,300)}{\pos(916,168)}“Your kingdom come.\NYour will be done\Non earth as it is in heaven.\NGive us this day\Nour daily bread.”
+Dialogue: 2,0:00:21.70,0:00:29.04,Ref,,0,0,0,,{\fad(300,300)}{\pos(916,325)}MATTHEW 6:10–11 (NKJV)
+Dialogue: 0,0:00:00.80,0:00:01.36,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}JESUS{\c&H00EFF6F8\fscx100\fscy100} TAUGHT US TO
+Dialogue: 0,0:00:01.36,0:00:01.76,Cap,,0,0,0,,JESUS {\c&H0062DFFF\fscx108\fscy108}TAUGHT{\c&H00EFF6F8\fscx100\fscy100} US TO
+Dialogue: 0,0:00:01.76,0:00:01.96,Cap,,0,0,0,,JESUS TAUGHT {\c&H0062DFFF\fscx108\fscy108}US{\c&H00EFF6F8\fscx100\fscy100} TO
+Dialogue: 0,0:00:01.96,0:00:02.12,Cap,,0,0,0,,JESUS TAUGHT US {\c&H0062DFFF\fscx108\fscy108}TO{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:02.12,0:00:02.71,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}PRAY,{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:03.24,0:00:03.26,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}YOUR{\c&H00EFF6F8\fscx100\fscy100} WILL BE DONE
+Dialogue: 0,0:00:03.26,0:00:03.58,Cap,,0,0,0,,YOUR {\c&H0062DFFF\fscx108\fscy108}WILL{\c&H00EFF6F8\fscx100\fscy100} BE DONE
+Dialogue: 0,0:00:03.58,0:00:03.80,Cap,,0,0,0,,YOUR WILL {\c&H0062DFFF\fscx108\fscy108}BE{\c&H00EFF6F8\fscx100\fscy100} DONE
+Dialogue: 0,0:00:03.80,0:00:04.16,Cap,,0,0,0,,YOUR WILL BE {\c&H0062DFFF\fscx108\fscy108}DONE{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:04.16,0:00:04.66,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}BEFORE{\c&H00EFF6F8\fscx100\fscy100} GIVE US BREAD.
+Dialogue: 0,0:00:04.66,0:00:05.26,Cap,,0,0,0,,BEFORE {\c&H0062DFFF\fscx108\fscy108}GIVE{\c&H00EFF6F8\fscx100\fscy100} US BREAD.
+Dialogue: 0,0:00:05.26,0:00:05.46,Cap,,0,0,0,,BEFORE GIVE {\c&H0062DFFF\fscx108\fscy108}US{\c&H00EFF6F8\fscx100\fscy100} BREAD.
+Dialogue: 0,0:00:05.46,0:00:05.99,Cap,,0,0,0,,BEFORE GIVE US {\c&H0062DFFF\fscx108\fscy108}BREAD.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:06.34,0:00:06.58,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}WHY{\c&H00EFF6F8\fscx100\fscy100} THAT ORDER?
+Dialogue: 0,0:00:06.58,0:00:06.80,Cap,,0,0,0,,WHY {\c&H0062DFFF\fscx108\fscy108}THAT{\c&H00EFF6F8\fscx100\fscy100} ORDER?
+Dialogue: 0,0:00:06.80,0:00:07.27,Cap,,0,0,0,,WHY THAT {\c&H0062DFFF\fscx108\fscy108}ORDER?{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:07.46,0:00:07.74,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}HOLD{\c&H00EFF6F8\fscx100\fscy100} THAT.
+Dialogue: 0,0:00:07.74,0:00:08.23,Cap,,0,0,0,,HOLD {\c&H0062DFFF\fscx108\fscy108}THAT.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:08.72,0:00:08.98,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}MOST{\c&H00EFF6F8\fscx100\fscy100} OF US PRAY
+Dialogue: 0,0:00:08.98,0:00:09.14,Cap,,0,0,0,,MOST {\c&H0062DFFF\fscx108\fscy108}OF{\c&H00EFF6F8\fscx100\fscy100} US PRAY
+Dialogue: 0,0:00:09.14,0:00:09.28,Cap,,0,0,0,,MOST OF {\c&H0062DFFF\fscx108\fscy108}US{\c&H00EFF6F8\fscx100\fscy100} PRAY
+Dialogue: 0,0:00:09.28,0:00:09.56,Cap,,0,0,0,,MOST OF US {\c&H0062DFFF\fscx108\fscy108}PRAY{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:09.56,0:00:09.70,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}WITH{\c&H00EFF6F8\fscx100\fscy100} A SHOPPING LIST.
+Dialogue: 0,0:00:09.70,0:00:09.86,Cap,,0,0,0,,WITH {\c&H0062DFFF\fscx108\fscy108}A{\c&H00EFF6F8\fscx100\fscy100} SHOPPING LIST.
+Dialogue: 0,0:00:09.86,0:00:10.12,Cap,,0,0,0,,WITH A {\c&H0062DFFF\fscx108\fscy108}SHOPPING{\c&H00EFF6F8\fscx100\fscy100} LIST.
+Dialogue: 0,0:00:10.12,0:00:10.75,Cap,,0,0,0,,WITH A SHOPPING {\c&H0062DFFF\fscx108\fscy108}LIST.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:10.88,0:00:11.04,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}WHEN{\c&H00EFF6F8\fscx100\fscy100} NOTHING ON IT
+Dialogue: 0,0:00:11.04,0:00:11.32,Cap,,0,0,0,,WHEN {\c&H0062DFFF\fscx108\fscy108}NOTHING{\c&H00EFF6F8\fscx100\fscy100} ON IT
+Dialogue: 0,0:00:11.32,0:00:11.54,Cap,,0,0,0,,WHEN NOTHING {\c&H0062DFFF\fscx108\fscy108}ON{\c&H00EFF6F8\fscx100\fscy100} IT
+Dialogue: 0,0:00:11.54,0:00:11.64,Cap,,0,0,0,,WHEN NOTHING ON {\c&H0062DFFF\fscx108\fscy108}IT{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:11.64,0:00:11.88,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}SHOWS{\c&H00EFF6F8\fscx100\fscy100} UP,
+Dialogue: 0,0:00:11.88,0:00:12.51,Cap,,0,0,0,,SHOWS {\c&H0062DFFF\fscx108\fscy108}UP,{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:12.60,0:00:12.72,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}WE{\c&H00EFF6F8\fscx100\fscy100} THINK PRAYER FAILED.
+Dialogue: 0,0:00:12.72,0:00:12.92,Cap,,0,0,0,,WE {\c&H0062DFFF\fscx108\fscy108}THINK{\c&H00EFF6F8\fscx100\fscy100} PRAYER FAILED.
+Dialogue: 0,0:00:12.92,0:00:13.20,Cap,,0,0,0,,WE THINK {\c&H0062DFFF\fscx108\fscy108}PRAYER{\c&H00EFF6F8\fscx100\fscy100} FAILED.
+Dialogue: 0,0:00:13.20,0:00:13.93,Cap,,0,0,0,,WE THINK PRAYER {\c&H0062DFFF\fscx108\fscy108}FAILED.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:14.30,0:00:14.44,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}BUT{\c&H00EFF6F8\fscx100\fscy100} WHAT IF GOD
+Dialogue: 0,0:00:14.44,0:00:14.58,Cap,,0,0,0,,BUT {\c&H0062DFFF\fscx108\fscy108}WHAT{\c&H00EFF6F8\fscx100\fscy100} IF GOD
+Dialogue: 0,0:00:14.58,0:00:14.72,Cap,,0,0,0,,BUT WHAT {\c&H0062DFFF\fscx108\fscy108}IF{\c&H00EFF6F8\fscx100\fscy100} GOD
+Dialogue: 0,0:00:14.72,0:00:14.96,Cap,,0,0,0,,BUT WHAT IF {\c&H0062DFFF\fscx108\fscy108}GOD{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:14.96,0:00:15.26,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}WANTED{\c&H00EFF6F8\fscx100\fscy100} TO CHANGE THE
+Dialogue: 0,0:00:15.26,0:00:15.42,Cap,,0,0,0,,WANTED {\c&H0062DFFF\fscx108\fscy108}TO{\c&H00EFF6F8\fscx100\fscy100} CHANGE THE
+Dialogue: 0,0:00:15.42,0:00:15.72,Cap,,0,0,0,,WANTED TO {\c&H0062DFFF\fscx108\fscy108}CHANGE{\c&H00EFF6F8\fscx100\fscy100} THE
+Dialogue: 0,0:00:15.72,0:00:15.96,Cap,,0,0,0,,WANTED TO CHANGE {\c&H0062DFFF\fscx108\fscy108}THE{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:15.96,0:00:16.57,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}LIST?{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:16.62,0:00:16.90,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}PICTURE{\c&H00EFF6F8\fscx100\fscy100} A SAILBOAT.
+Dialogue: 0,0:00:16.90,0:00:17.14,Cap,,0,0,0,,PICTURE {\c&H0062DFFF\fscx108\fscy108}A{\c&H00EFF6F8\fscx100\fscy100} SAILBOAT.
+Dialogue: 0,0:00:17.14,0:00:17.87,Cap,,0,0,0,,PICTURE A {\c&H0062DFFF\fscx108\fscy108}SAILBOAT.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:18.12,0:00:18.36,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}PRAYER{\c&H00EFF6F8\fscx100\fscy100} TURNS YOUR SAIL
+Dialogue: 0,0:00:18.36,0:00:18.70,Cap,,0,0,0,,PRAYER {\c&H0062DFFF\fscx108\fscy108}TURNS{\c&H00EFF6F8\fscx100\fscy100} YOUR SAIL
+Dialogue: 0,0:00:18.70,0:00:18.90,Cap,,0,0,0,,PRAYER TURNS {\c&H0062DFFF\fscx108\fscy108}YOUR{\c&H00EFF6F8\fscx100\fscy100} SAIL
+Dialogue: 0,0:00:18.90,0:00:19.18,Cap,,0,0,0,,PRAYER TURNS YOUR {\c&H0062DFFF\fscx108\fscy108}SAIL{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:19.18,0:00:19.44,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}TOWARD{\c&H00EFF6F8\fscx100\fscy100} THE WIND GOD'S
+Dialogue: 0,0:00:19.44,0:00:19.64,Cap,,0,0,0,,TOWARD {\c&H0062DFFF\fscx108\fscy108}THE{\c&H00EFF6F8\fscx100\fscy100} WIND GOD'S
+Dialogue: 0,0:00:19.64,0:00:19.94,Cap,,0,0,0,,TOWARD THE {\c&H0062DFFF\fscx108\fscy108}WIND{\c&H00EFF6F8\fscx100\fscy100} GOD'S
+Dialogue: 0,0:00:19.94,0:00:20.44,Cap,,0,0,0,,TOWARD THE WIND {\c&H0062DFFF\fscx108\fscy108}GOD'S{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:20.44,0:00:20.74,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}ALREADY{\c&H00EFF6F8\fscx100\fscy100} BLOWING.
+Dialogue: 0,0:00:20.74,0:00:21.31,Cap,,0,0,0,,ALREADY {\c&H0062DFFF\fscx108\fscy108}BLOWING.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:21.78,0:00:22.30,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}THAT'S{\c&H00EFF6F8\fscx100\fscy100} THE ORDER.
+Dialogue: 0,0:00:22.30,0:00:22.42,Cap,,0,0,0,,THAT'S {\c&H0062DFFF\fscx108\fscy108}THE{\c&H00EFF6F8\fscx100\fscy100} ORDER.
+Dialogue: 0,0:00:22.42,0:00:22.87,Cap,,0,0,0,,THAT'S THE {\c&H0062DFFF\fscx108\fscy108}ORDER.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:23.14,0:00:23.28,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}YOUR{\c&H00EFF6F8\fscx100\fscy100} WANTING CHANGES FIRST.
+Dialogue: 0,0:00:23.28,0:00:23.72,Cap,,0,0,0,,YOUR {\c&H0062DFFF\fscx108\fscy108}WANTING{\c&H00EFF6F8\fscx100\fscy100} CHANGES FIRST.
+Dialogue: 0,0:00:23.72,0:00:24.20,Cap,,0,0,0,,YOUR WANTING {\c&H0062DFFF\fscx108\fscy108}CHANGES{\c&H00EFF6F8\fscx100\fscy100} FIRST.
+Dialogue: 0,0:00:24.20,0:00:24.83,Cap,,0,0,0,,YOUR WANTING CHANGES {\c&H0062DFFF\fscx108\fscy108}FIRST.{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:25.26,0:00:25.48,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}THEN{\c&H00EFF6F8\fscx100\fscy100} YOU START ASKING
+Dialogue: 0,0:00:25.48,0:00:25.62,Cap,,0,0,0,,THEN {\c&H0062DFFF\fscx108\fscy108}YOU{\c&H00EFF6F8\fscx100\fscy100} START ASKING
+Dialogue: 0,0:00:25.62,0:00:25.82,Cap,,0,0,0,,THEN YOU {\c&H0062DFFF\fscx108\fscy108}START{\c&H00EFF6F8\fscx100\fscy100} ASKING
+Dialogue: 0,0:00:25.82,0:00:26.24,Cap,,0,0,0,,THEN YOU START {\c&H0062DFFF\fscx108\fscy108}ASKING{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:26.24,0:00:26.46,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}FOR{\c&H00EFF6F8\fscx100\fscy100} EXACTLY WHAT HE'S
+Dialogue: 0,0:00:26.46,0:00:26.94,Cap,,0,0,0,,FOR {\c&H0062DFFF\fscx108\fscy108}EXACTLY{\c&H00EFF6F8\fscx100\fscy100} WHAT HE'S
+Dialogue: 0,0:00:26.94,0:00:27.24,Cap,,0,0,0,,FOR EXACTLY {\c&H0062DFFF\fscx108\fscy108}WHAT{\c&H00EFF6F8\fscx100\fscy100} HE'S
+Dialogue: 0,0:00:27.24,0:00:27.44,Cap,,0,0,0,,FOR EXACTLY WHAT {\c&H0062DFFF\fscx108\fscy108}HE'S{\c&H00EFF6F8\fscx100\fscy100}
+Dialogue: 0,0:00:27.44,0:00:27.72,Cap,,0,0,0,,{\c&H0062DFFF\fscx108\fscy108}ALREADY{\c&H00EFF6F8\fscx100\fscy100} SENDING.
+Dialogue: 0,0:00:27.72,0:00:28.31,Cap,,0,0,0,,ALREADY {\c&H0062DFFF\fscx108\fscy108}SENDING.{\c&H00EFF6F8\fscx100\fscy100}
