@@ -40,7 +40,7 @@ window.render=t=>{
   // captions
   const n=CAPTIONS.findIndex(c=>t>=c.w[0][0]&&t<c.end), C=$("cap");
   if(n!==shown){C.innerHTML=n<0?"":CAPTIONS[n].w.map(w=>`<span>${w[1]}</span>`).join("");shown=n;
-    C.style.zoom=1; if(n>=0){C.style.whiteSpace="nowrap";const w=[...C.children].reduce((s,e)=>s+e.offsetWidth+24,0);C.style.fontSize=Math.min(92,92*960/w)+"px"}}
+    C.style.zoom=1; if(n>=0){C.style.fontSize="92px";const w=[...C.children].reduce((s,e)=>s+e.offsetWidth+24,0);C.style.fontSize=Math.min(92,92*960/w)+"px"}}
   if(n>=0){const c=CAPTIONS[n], p=cl((t-c.w[0][0])/.12); C.style.transform=`scale(${.86+.14*p})`;
     let act=-1; c.w.forEach((w,i)=>{if(t>=w[0])act=i});
     [...C.children].forEach((e,i)=>{e.style.color=i===act?"var(--gold)":"#fff"}); key+=`#${n}|${act}|${p}`}
