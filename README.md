@@ -42,3 +42,7 @@ Needs Node 18+, ffmpeg, and Playwright with Chromium (`npm install && npx playwr
 Fonts: Lato 900 for headlines (`--font-headline`, `.headline`) and Lato 400 for body (`--font-body`, `.body`), loaded from `fonts/` so renders work offline. Lato is licensed under the SIL Open Font License (`fonts/OFL-Lato.txt`). Helper classes: `.headline`, `.body`, `.label`, `.author`.
 
 `videos/brand-check.html` is the reference layout.
+
+## Talking-head edit: Word of the Lord 2027
+
+`out/word-2027.mp4` is cut from a raw phone clip (not committed). Steps in `scripts/word-2027/`: `cut.py` (fillers, pauses, voice) → `ctc.py` + `captions.py` (caption timing) → `overlay.mjs` (title, captions and flyer from `videos/word-2027-overlay.html`) → `render.py` (final composite). Usage is at the top of each file. Needs Python with `opencv-python-headless` and `onnxruntime`.
