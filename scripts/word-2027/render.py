@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
 """Step 4: cut + reframe the raw clip, lay the overlay on top, add the voice.
-usage: render.py raw.mp4 workdir out.mp4 [--stills frame,frame,...]"""
+usage: render.py edits/NAME.json raw.mp4 workdir out.mp4 [--stills frame,frame,...]"""
 import json, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np
 FPS, W, H = 30, 1080, 1920
-FLYER = [(11.5, 17.1), (33.1, 38.2), (89.6, 94.9)]     # keep in sync with the overlay page
-raw, work, out = sys.argv[1:4]
+edit = json.load(open(sys.argv[1])); FLYER, CARD = edit["flyer"], edit["endcard"] or 1e9
+raw, work, out = sys.argv[2:5]
 cuts = json.load(open(f"{work}/cuts.json")); idx = json.load(open(f"{work}/ov/index.json"))
 src = [f for a, b in cuts for f in range(a, b)]
-# Alternate a gentle punch-in at cuts (at most every 3 s) so the jumps read as camera changes.
-punch, z, since, prev = [], 0, 0, None
-for f in src:
-    if prev is not None and f != prev + 1 and since > 3 * FPS: z, since = 1 - z, 0
-    punch.append(z); since += 1; prev = f
+# Change the framing at cuts so the jumps read as camera moves: either a zoom per segment, or an alternating punch-in.
+if "zooms" in edit:
+    assert len(edit["zooms"]) == len(cuts), "one zoom per segment"
+    punch = [z + edit["creep"] * i / FPS for z, (a, b) in zip(edit["zooms"], cuts) for i in range(b - a)]
+else:
+    punch, z, since, prev = [], 0, 0, None
+    for f in src:
+        if prev is not None and f != prev + 1 and since > edit["punch_gap"] * FPS: z, since = 1 - z, 0
+        punch.append(z * edit["punch"]); since += 1; prev = f
+hold = round(edit["hold"] * FPS); src += src[-1:] * hold; punch += punch[-1:] * hold   # freeze under the end card
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def matrix(i):
     t = i / FPS; e = max(ease((t - a + .15) / .5) * ease((b + .25 - t) / .5) for a, b in FLYER)
-    s = 1 + .07 * punch[i]; x, y = 560 * (1 - s), 1100 * (1 - s)        # zoom about the face
+    s = 1 + punch[i]; x, y = 560 * (1 - s), 1100 * (1 - s)        # zoom about the face
     s2 = 1.17; x2, y2 = W * (1 - s2), 0                                  # flyer up: slide left and down
     s, x, y = s + (s2 - s) * e, x + (x2 - x) * e, y + (y2 - y) * e
     return np.float32([[s * 1.5, 0, x], [0, s * 1.5, y]])
 def compose(i, frame):
     im = cv2.warpAffine(frame, matrix(i), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    r = 14 * ease((i / FPS - CARD) / .5)
+    if r > .3: im = cv2.GaussianBlur(im, (0, 0), r)
     ov = cv2.imread(f"{work}/ov/{idx[str(i)]}", cv2.IMREAD_UNCHANGED)
     a = cv2.merge([ov[..., 3]] * 3)
     return cv2.add(cv2.multiply(im, 255 - a, scale=1 / 255), cv2.multiply(ov[..., :3], a, scale=1 / 255))
@@ -38,6 +45,7 @@ def chunk(k, a, b):
         f"{work}/part{k}.mp4"], stdin=subprocess.PIPE)
     p, pos = reader(src[a]), src[a]
     for i in range(a, b):
+        if not pos - 1 <= src[i] <= pos + 90: p.kill(); p, pos = reader(src[i]), src[i]   # ranges can be out of order
         while pos <= src[i]: fr = grab(p); pos += 1
         enc.stdin.write(compose(i, fr).tobytes())
     enc.stdin.close(); p.kill()

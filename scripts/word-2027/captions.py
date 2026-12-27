@@ -1,133 +1,12 @@
 #!/usr/bin/env python3
 """Step 2: time the hand-checked caption text to the edited voice.
-usage: captions.py chars.json out.js   (chars.json = [[seconds, letter], ...] from a CTC speech model)
+usage: captions.py edits/NAME.json chars.json out.js   (chars.json = [[seconds, letter], ...] from a CTC speech model)
 Each line is one caption; "2026=twentytwentysix" gives the spoken form of a written word.
 """
 import json, re, sys
 from difflib import SequenceMatcher
-TEXT = """
-Hey my friends!
-I hope you had
-an amazing holiday,
-Christmas,
-and as we get ready
-to approach
-the new year,
-this is the
-last Sunday for
-2026=twentytwentysix
-and I want to
-personally
-invite you
-January 9th=ninth
-up at Crestview.
-We're going to be
-doing a night
-of worship,
-impartation,
-and I'm going to be
-releasing the
-Word of the Lord
-for 2027.=twentytwentyseven
-I believe it's
-going to bless
-your life.
-And I normally
-do this livestream
-but I just feel like
-the Lord's saying
-do it in person.
-And it's a time
-of worship,
-so I want you
-to be in the room.
-It's going to
-be amazing.
-Again, it's going
-to be in Corbett,
-Oregon, at the
-Crestview
-Retreat Center.
-You do not
-want to miss it.
-It's going to
-be exciting.
-It's going to
-be epic.
-It's going to be
-a time of
-refreshing,
-a time of vision
-and a time to hear
-what God
-has for you.
-Now I'll personally
-be ministering
-prophetically
-to individuals,
-giving them
-direction for
-the new year,
-for your business,
-for your family,
-for you
-individually.
-We want you
-to come out
-and invite anyone
-who wants to come.
-It's free of charge.
-It is going to
-be amazing.
-We're going to worship.
-We're going to hear
-the Word of the Lord
-I'm going to release
-and then we're going
-to do a
-time of ministry.
-Now the doors
-will open at
-6:30.=sixthirty
-So I want you
-to be in the room.
-You do not
-want to miss this.
-Don't sleep on this.
-Don't sleep on this
-because you want
-to experience
-a fresh revelation,
-a fresh word
-for 2027.=twentytwentyseven
-I don't know about you
-but I'm excited
-to hear what
-God has to say
-for me and
-my family
-and for the things
-I'm doing in
-2027.=twentytwentyseven
-I want to hear
-what He has to say
-and I want you
-to hear the
-same thing.
-So join me again
-January 9th=ninth
-at 6:30=sixthirty
-at the Crestview
-Retreat Center
-in Corbett, Oregon.
-Take care.
-God bless you
-and I look forward
-to seeing you
-January 9th.=ninth
-God bless.
-""".strip().splitlines()
-chars = json.load(open(sys.argv[1])); 
+edit = json.load(open(sys.argv[1])); TEXT = edit["text"]
+chars = json.load(open(sys.argv[2]))
 ctc = [(t, c) for t, c in chars if c.isalpha()]
 words, letters = [], []
 for li, line in enumerate(TEXT):
@@ -152,5 +31,5 @@ for li, w, i in words:
 for i, c in enumerate(caps):
     nxt = caps[i + 1]["w"][0][0] if i + 1 < len(caps) else 99
     c["end"] = round(nxt if nxt - c["last"] < .7 else c["last"] + .5, 2); del c["li"], c["last"]
-    if c["end"] - c["w"][0][0] < .35: print("short:", c)
-open(sys.argv[2], "w").write("window.CAPTIONS = " + json.dumps(caps) + ";\n")
+    if c["end"] - c["w"][0][0] < .5: print("short:", c)
+open(sys.argv[3], "w").write("window.CAPTIONS = " + json.dumps(caps) + ";\nwindow.FLYER = " + json.dumps(edit["flyer"]) + ";\nwindow.ENDCARD = " + json.dumps(edit["endcard"]) + ";\n")

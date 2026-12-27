@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Step 3: screenshot the transparent overlay. usage: overlay.mjs outDir totalFrames [frame,frame,...]
+// Step 3: screenshot the transparent overlay. usage: overlay.mjs captionsFile outDir totalFrames [frame,frame,...]
 // Writes one PNG per distinct frame plus index.json mapping frame -> PNG.
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const [dir, total, only] = process.argv.slice(2), N = +total, W = 4;
+const [caps, dir, total, only] = process.argv.slice(2), N = +total, W = 4;
 const frames = only ? only.split(",").map(Number) : [...Array(N).keys()];
 mkdirSync(dir, { recursive: true });
-const url = new URL("../../videos/word-2027-overlay.html", import.meta.url).href;
+const url = new URL("../../videos/word-2027-overlay.html", import.meta.url).href + "?" + caps;
 const browser = await chromium.launch(), index = {};
 await Promise.all([...Array(W).keys()].map(async (w) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

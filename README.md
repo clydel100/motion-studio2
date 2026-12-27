@@ -45,4 +45,4 @@ Fonts: Lato 900 for headlines (`--font-headline`, `.headline`) and Lato 400 for 
 
 ## Talking-head edit: Word of the Lord 2027
 
-`out/word-2027.mp4` is cut from a raw phone clip (not committed). Steps in `scripts/word-2027/`: `cut.py` (fillers, pauses, voice) → `ctc.py` + `captions.py` (caption timing) → `overlay.mjs` (title, captions and flyer from `videos/word-2027-overlay.html`) → `render.py` (final composite). Usage is at the top of each file. Needs Python with `opencv-python-headless` and `onnxruntime`.
+`out/word-2027.mp4` is cut from a raw phone clip (not committed). Steps in `scripts/word-2027/`: `cut.py` (fillers, pauses, voice) → `ctc.py` + `captions.py` (caption timing) → `overlay.mjs` (title, captions and flyer from `videos/word-2027-overlay.html`) → `render.py` (final composite). Each version has a settings file in `scripts/word-2027/edits/`: `full.json` (1:38) and `short.json` (0:53, `out/word-2027-short.mp4`). Usage is at the top of each file. Needs Python with `opencv-python-headless` and `onnxruntime`.
