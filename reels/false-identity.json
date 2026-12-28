@@ -1,0 +1,36 @@
+{
+  "brand": "be-made-whole",
+  "fix": { "Question": "Question:" },
+  "scenes": [
+    { "layout": "full", "popups": [
+      { "type": "title", "at": "are you protecting", "until": 4.7, "lines": [{ "text": "Are you protecting your", "small": true }, "False", { "text": "Identity?", "accent": true }] }
+    ] },
+    { "start": "Most people think", "layout": "split", "title": "What most people *think*", "chip": "The *myth*", "popups": [
+      { "type": "hero", "at": "identity works", "icon": "search", "eyebrow": "Identity work means", "title": "Finding something new", "sub": "Sounds right. It isn't." }
+    ] },
+    { "start": "But here's what I've discovered", "layout": "full", "popups": [
+      { "type": "title", "at": "over the years", "until": 14.2, "lines": [{ "text": "What years of coaching", "small": true }, { "text": "Taught me", "accent": true }] },
+      { "type": "title", "at": "The real battle", "lines": [{ "text": "The real battle is", "small": true }, { "text": "Letting go", "accent": true }] }
+    ] },
+    { "start": "You see", "layout": "split", "title": "Why the false you feels *safe*", "chip": "Built from *survival*", "popups": [
+      { "type": "tile", "at": "your false identity", "eyebrow": "It feels safe because it's", "title": "*Familiar*" },
+      { "type": "pills", "at": "It was built", "items": [{ "text": "Pressure", "at": "pressure" }, { "text": "Expectation", "at": "expectation" }, { "text": "Survival", "at": "survival" }] }
+    ] },
+    { "start": "But it's quietly", "layout": "full", "popups": [
+      { "type": "title", "at": "quietly costing you", "lines": [{ "text": "It's quietly costing you", "small": true }, { "text": "The life", "accent": true }] }
+    ] },
+    { "start": "When you've discovered", "layout": "split", "title": "When you know who you *are*", "chip": "The *shift*", "popups": [
+      { "type": "hero", "at": "who you really", "icon": "fingerprint", "eyebrow": "When you discover", "title": "Who you're *made* to be" },
+      { "type": "rows", "at": "you stop living", "items": [
+        { "text": "Living from fear", "value": "STOP", "icon": "shield-alert", "off": true, "at": "stop living" },
+        { "text": "Building from identity", "value": "START", "icon": "sparkles", "at": "start building" } ] }
+    ] },
+    { "start": "If you're ready", "layout": "split", "title": "Your free *next step*", "chip": "Free *guide*", "popups": [
+      { "type": "checklist", "at": "find out what", "items": [{ "text": "Who you actually are", "icon": "user-round-check", "at": "find out what" }, { "text": "Grab the reset link", "icon": "link", "at": "grab the reset" }, { "text": "Get your free guide", "icon": "book-open", "at": "send your free" }] }
+    ] },
+    { "start": "guide over", "layout": "full", "popups": [
+      { "type": "title", "at": "discover your true", "lines": [{ "text": "Discover your", "small": true }, "True", { "text": "Identity", "accent": true }] },
+      { "type": "button", "at": "true identity", "icon": "link", "text": "Grab the Reset link" }
+    ] }
+  ]
+}

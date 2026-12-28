@@ -28,6 +28,10 @@ node render.mjs videos/hello.html --still 4 --scale 2 # -> out/hello-still.png, 
 
 Needs Node 18+, ffmpeg, and Playwright with Chromium (`npm install && npx playwright install chromium`).
 
+## Pop-up reels from talking videos
+
+`.claude/skills/popup-reels` is a Claude Code skill: give Claude a clip of yourself talking and say "make this a pop-up reel for Catalyst". It adds split screens, animated pop-ups timed to your words, titles behind your head, captions and sound effects. Plans live in `reels/`. See its `SKILL.md`.
+
 ## Brand: Be Made Whole™ (Clyde Lewis)
 
 `brand.css` holds the official brand tokens. Use the variables, never raw values:

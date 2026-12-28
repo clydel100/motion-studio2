@@ -1,0 +1,6 @@
+{
+  "name": "Be Made Whole / Identity Works",
+  "_note": "Approved palette from brand.css.",
+  "bg": "#041A33", "bgGlow": "#103D70", "panel": "#08294E", "panelEdge": "#225784",
+  "accent": "#FFDD57", "onAccent": "#08294E", "text": "#FFF9E7", "muted": "#A9B9C9"
+}

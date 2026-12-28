@@ -1,0 +1,6 @@
+{
+  "name": "Catalyst Creative AI",
+  "_note": "PROVISIONAL colors. The logo is navy + gold, but official hex values are not finalized yet. Replace these when they are.",
+  "bg": "#050B1A", "bgGlow": "#12305F", "panel": "#0D1F42", "panelEdge": "#2A4577",
+  "accent": "#F2B93B", "onAccent": "#0A1630", "text": "#FFFFFF", "muted": "#93A3C2"
+}

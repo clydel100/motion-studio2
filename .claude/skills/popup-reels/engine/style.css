@@ -1,0 +1,78 @@
+@font-face { font-family: Reel; font-weight: 500; src: url(fonts/InterDisplay-Medium.otf); }
+@font-face { font-family: Reel; font-weight: 600; src: url(fonts/InterDisplay-SemiBold.otf); }
+@font-face { font-family: Reel; font-weight: 700; src: url(fonts/InterDisplay-Bold.otf); }
+@font-face { font-family: Reel; font-weight: 800; src: url(fonts/InterDisplay-ExtraBold.otf); }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--text); font: 600 36px/1.2 Reel, sans-serif; }
+#bg { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 32%, color-mix(in srgb, var(--bgGlow) 60%, var(--bg)), var(--bg) 100%); }
+.layer { position: absolute; inset: 0; isolation: isolate; }
+.win { position: absolute; overflow: hidden; }
+.win canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.38) 45%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.6)); }
+#caption { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; color: #fff; }
+#caption.over { font-size: 60px; text-shadow: 0 3px 18px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.8); }
+em { font-style: normal; color: var(--accent); }
+.eyebrow { font-weight: 700; font-size: 21px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ico { display: grid; place-items: center; flex: none; }
+.ico svg { width: 100%; height: 100%; display: block; }
+.ico img { width: 100%; height: 100%; object-fit: contain; }
+.ico.brand { background: #fff; border-radius: 16px; position: relative; } .ico.brand svg { position: absolute; left: 17%; top: 17%; width: 66%; height: 66%; }
+.tick { width: 44px; height: 44px; border-radius: 50%; flex: none; position: relative; border: 3px solid var(--panelEdge); }
+.tick i { position: absolute; inset: -3px; border-radius: 50%; background: var(--accent); color: var(--onAccent); display: grid; place-items: center; }
+.tick svg { width: 26px; stroke-width: 4; }
+
+/* Split-screen card */
+.card { position: absolute; left: 90px; width: 900px; border-radius: 40px; overflow: hidden; border: 2px solid var(--panelEdge);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, #fff 4%), color-mix(in srgb, var(--panel) 70%, var(--bg))); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.steps { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; gap: 10px; }
+.steps b { flex: 1; height: 7px; border-radius: 9px; background: var(--panelEdge); overflow: hidden; }
+.steps i { display: block; height: 100%; background: var(--accent); transform-origin: 0 0; border-radius: 9px; }
+.card h2 { position: absolute; left: 40px; right: 40px; top: 74px; margin: 0; text-align: center; font-weight: 700; font-size: 58px; letter-spacing: -.02em; line-height: 1.08; }
+.body { position: absolute; left: 60px; right: 60px; top: 170px; bottom: 96px; }
+.body > .fit { width: 780px; position: absolute; left: 50%; top: 50%; }
+.fit { width: 100%; display: flex; flex-direction: column; gap: 26px; align-items: center; flex: none; }
+.chip { position: absolute; bottom: 28px; left: 50%; white-space: nowrap; border: 2px solid var(--panelEdge); border-radius: 99px; padding: 11px 26px; font-weight: 700; font-size: 23px; letter-spacing: .05em; text-transform: uppercase; background: color-mix(in srgb, var(--panel) 80%, #000); }
+.box { background: color-mix(in srgb, var(--panel) 86%, #fff 9%); border: 2px solid var(--panelEdge); border-radius: 26px; width: 100%; }
+.hero { display: flex; align-items: center; gap: 36px; padding: 34px 40px; }
+.hero .ico { width: 116px; height: 116px; } .hero > .ico:not(.brand) { color: var(--accent); }
+.hero > div:last-child { min-width: 0; } .hero .t { font-weight: 700; font-size: 50px; line-height: 1.08; letter-spacing: -.02em; margin: 8px 0; }
+.hero .s { color: var(--accent); font-weight: 700; font-size: 27px; }
+.pills { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.pill { position: relative; white-space: nowrap; border-radius: 99px; padding: 15px 32px; font-weight: 700; font-size: 32px; background: color-mix(in srgb, var(--panel) 80%, #fff 10%); color: var(--muted); overflow: hidden; }
+.pill i { position: absolute; inset: 0; background: var(--accent); color: var(--onAccent); font-style: normal; display: grid; place-items: center; }
+.row { display: flex; align-items: center; gap: 24px; padding: 24px 32px; font-size: 38px; font-weight: 700; letter-spacing: -.01em; }
+.row .ico { width: 54px; height: 54px; color: var(--accent); } .row .g { flex: 1; white-space: nowrap; min-width: 0; } .row .val, .row .tag { flex: none; }
+.row .tag { font-size: 22px; background: var(--accent); color: var(--onAccent); border-radius: 99px; padding: 8px 18px; letter-spacing: .02em; }
+.row .val { color: var(--accent); } .row.off { color: var(--muted); } .row.off .val, .row.off .ico { color: var(--muted); }
+.row.off .g span { position: relative; } .row.off .g i { position: absolute; left: -6px; right: -6px; top: 52%; height: 5px; border-radius: 9px; background: var(--accent); transform-origin: 0 0; }
+.prog { padding: 32px 38px; } .prog .t { font-size: 44px; font-weight: 700; margin: 10px 0 24px; }
+.prog .bar { height: 14px; border-radius: 9px; background: var(--panelEdge); overflow: hidden; } .prog .bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 0; border-radius: 9px; }
+.tile { text-align: center; padding: 34px 40px; border: 3px solid var(--accent); box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 25%, transparent); }
+.tile .t { font-weight: 800; font-size: 84px; letter-spacing: -.03em; line-height: 1.02; margin: 10px 0; }
+.chat { width: 100%; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.chat .who { display: flex; gap: 20px; align-items: center; font-size: 34px; font-weight: 700; } .chat .who .ico { width: 62px; height: 62px; color: var(--accent); }
+.msg { border-radius: 10px 28px 28px 28px; background: color-mix(in srgb, var(--panel) 78%, #fff 13%); padding: 22px 30px; font-size: 35px; line-height: 1.25; max-width: 700px; }
+.msg.me { align-self: flex-end; border-radius: 28px 10px 28px 28px; background: var(--accent); color: var(--onAccent); }
+.flip { display: flex; gap: 10px; justify-content: center; } .flip b { width: 88px; height: 124px; border-radius: 16px; background: color-mix(in srgb, var(--panel) 60%, #000); border: 2px solid var(--panelEdge); display: grid; place-items: center; font-weight: 800; font-size: 84px; color: var(--accent); }
+.hub { position: relative; width: 780px; height: 400px; } .hub svg.w { position: absolute; inset: 0; overflow: visible; }
+.orb { position: absolute; width: 112px; height: 112px; left: 334px; top: 0; border-radius: 50%; background: radial-gradient(circle, #fff 0, var(--accent) 45%, color-mix(in srgb, var(--accent) 40%, transparent) 100%); box-shadow: 0 0 70px var(--accent); }
+.node { position: absolute; top: 210px; height: 184px; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 27px; }
+.node .ico { width: 78px; height: 78px; color: var(--accent); }
+.note { display: flex; gap: 24px; align-items: center; padding: 22px 28px; } .note .ico { width: 70px; height: 70px; color: var(--accent); } .note .t { font-size: 34px; font-weight: 700; margin-top: 5px; letter-spacing: -.01em; }
+.note .eyebrow { font-size: 19px; }
+.media { width: 780px; height: 440px; border-radius: 26px; overflow: hidden; border: 2px solid var(--panelEdge); position: relative; } .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stat { text-align: center; } .stat .t { font-weight: 800; font-size: 190px; line-height: .95; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; } .stat .s { font-size: 38px; margin-top: 14px; }
+
+/* Full-screen pieces */
+.title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; }
+.title div { white-space: nowrap; transform-origin: 50% 60%; } .title span { display: inline-block; line-height: .9; }
+.title .small { letter-spacing: .02em; font-weight: 700; }
+.title .small span { line-height: 1.3; }
+.ring { position: absolute; left: 50%; perspective: 1500px; } .ring > div { position: absolute; width: 290px; height: 400px; margin-left: -145px; border-radius: 32px; border: 3px solid var(--panelEdge); background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 80%, #fff 12%), var(--panel)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-weight: 700; font-size: 42px; backface-visibility: hidden; text-align: center; line-height: 1.05; }
+.ring .ico { width: 112px; height: 112px; color: var(--accent); } .ring .tag { font-size: 20px; background: var(--accent); color: var(--onAccent); border-radius: 99px; padding: 8px 16px; }
+.orbit { position: absolute; width: 190px; height: 330px; margin: -165px 0 0 -95px; border-radius: 24px; overflow: hidden; border: 4px solid var(--accent); background: var(--panel); } .orbit img { width: 100%; height: 100%; object-fit: cover; }
+.cbox { position: absolute; left: 90px; width: 900px; height: 118px; border-radius: 99px; border: 3px solid var(--panelEdge); background: color-mix(in srgb, var(--panel) 92%, transparent); display: flex; align-items: center; gap: 26px; padding: 0 40px 0 24px; font-size: 46px; font-weight: 700; }
+.cbox .av { width: 74px; height: 74px; border-radius: 50%; background: var(--muted); } .cbox .g { flex: 1; } .cbox .post { font-size: 32px; color: var(--accent); }
+.btn { position: absolute; left: 50%; white-space: nowrap; display: flex; align-items: center; gap: 24px; background: var(--accent); color: var(--onAccent); font-weight: 800; font-size: 54px; letter-spacing: -.02em; padding: 34px 58px; border-radius: 99px; box-shadow: 0 16px 60px rgba(0,0,0,.45); } .btn .ico { width: 60px; height: 60px; }
+.broll { position: absolute; inset: 0; overflow: hidden; background: #000; } .broll img { width: 100%; height: 100%; object-fit: cover; }

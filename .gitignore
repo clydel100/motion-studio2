@@ -1,3 +1,8 @@
 node_modules/
 # Quick-check stills (--stills N) stay local; named stills (--still T) are committed.
 out/*-still-[0-9]*.png
+
+# popup-reels working files
+work/
+out/*-preview.mp4
+out/*-still-*.png
