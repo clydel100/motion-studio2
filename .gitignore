@@ -6,3 +6,8 @@ out/*-still-[0-9]*.png
 work/
 out/*-preview.mp4
 out/*-still-*.png
+
+# Reels made from personal footage: this repo is public, so keep them local
+out/*-popup-reel.mp4
+out/catalyst-popup-styles.png
+out/false-identity.mp4
