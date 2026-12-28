@@ -1,5 +1,5 @@
 // Every frame is a pure function of time: render(t) sets everything from scratch.
-const { plan, brand, icons, captions, head, duration, frames, fps, mattes } = window.REEL;
+const { plan, brand, icons, captions, head, duration, frames, fps, mattes, room, strip } = window.REEL;
 window.DURATION = duration; window.SIZE = [1080, 1920];
 for (const [k, v] of Object.entries(brand)) if (typeof v === "string" && v[0] === "#") document.documentElement.style.setProperty("--" + k, v);
 
@@ -17,7 +17,7 @@ const TICK = `<div class="tick"><i>${CHECK}</i></div>`;
 function icon(name) {
   if (!name) return "";
   const d = icons[name];
-  if (d.src) return `<div class="ico"><img src="${d.src}"></div>`;
+  if (d.src) return `<div class="ico brand"><img src="${d.src}"></div>`;
   if (d.color) return `<div class="ico brand">${d.svg.replace("<svg", `<svg fill="${d.color}"`)}</div>`;
   return `<div class="ico">${d.svg}</div>`;
 }
@@ -190,10 +190,16 @@ const hasMatte = new Set(mattes);
 async function drawSpeaker(t, needCut) {
   const f = clamp(Math.floor(t * fps + 1e-4), 0, frames - 1);
   const im = await img(`frames/${pad(f + 1)}.jpg`);
-  $("#spk canvas").getContext("2d").drawImage(im, 0, 0, 1080, 1920);
+  const v = $("#spk canvas").getContext("2d"); v.drawImage(im, 0, room, 1080, 1920);
+  if (room) { // mirror the strip above the head upward and stretch it: it meets the real picture without a seam
+    const src = strip * im.height / 1920;
+    v.save(); v.beginPath(); v.rect(0, 0, 1080, room); v.clip(); v.translate(0, room); v.scale(1, -1);
+    v.drawImage(im, 0, 0, im.width, src, 0, 0, 1080, room);
+    v.filter = "blur(5px)"; v.drawImage(im, 0, 0, im.width, src, 0, 0, 1080, room); v.restore();
+  }
   const show = needCut && hasMatte.has(f), x = $("#cut canvas").getContext("2d");
   x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, 1080, 1920);
-  if (show) { x.drawImage(await img(`mattes/${pad(f + 1)}.png`), 0, 0, 1080, 1920); x.globalCompositeOperation = "source-in"; x.drawImage(im, 0, 0, 1080, 1920); }
+  if (show) { x.drawImage(await img(`mattes/${pad(f + 1)}.png`), 0, room, 1080, 1920); x.globalCompositeOperation = "source-in"; x.drawImage(im, 0, room, 1080, 1920); }
 }
 
 const TR = .5; // seconds a layout change takes, centered on the scene start
@@ -236,7 +242,7 @@ window.render = async (t) => {
 
   // captions: words already spoken are bright, upcoming words are dim
   const cap = $("#caption"), g = captions.find((c) => t >= c.start - .05 && t < c.end);
-  cap.innerHTML = g ? g.words.map((w) => `<span style="opacity:${t >= w.start - .05 ? 1 : .45}">${esc(w.text)}</span>`).join(" ") : "";
+  cap.innerHTML = g ? "<div>" + g.words.map((w) => `<span style="opacity:${t >= w.start - .05 ? 1 : .45}">${esc(w.text)}</span>`).join(" ") + "</div>" : "";
   cap.className = p < .5 ? "over" : "";
   cap.style.opacity = clamp(Math.abs(2 * p - 1) * 2 - 1);
   cap.style.top = lerp(plan.captionY ?? 1530, CARD.y + CARD.h + 30, p) + "px";

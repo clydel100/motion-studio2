@@ -1,0 +1,422 @@
+{
+ "brand": "catalyst",
+ "steps": 4,
+ "fix": {
+  "chat GPT": "ChatGPT"
+ },
+ "scenes": [
+  {
+   "layout": "full",
+   "popups": [
+    {
+     "type": "title",
+     "at": "What if",
+     "lines": [
+      {
+       "text": "Just tell your computer",
+       "small": true
+      },
+      {
+       "text": "What you need",
+       "accent": true
+      }
+     ],
+     "until": 4.6
+    },
+    {
+     "type": "title",
+     "at": "watch it do",
+     "lines": [
+      {
+       "text": "Then watch it",
+       "small": true
+      },
+      {
+       "text": "Do the work",
+       "accent": true
+      }
+     ],
+     "until": 7.1
+    },
+    {
+     "type": "title",
+     "at": "that technology",
+     "lines": [
+      {
+       "text": "That technology",
+       "small": true
+      },
+      {
+       "text": "Is here",
+       "accent": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "OpenAI just released",
+   "layout": "split",
+   "title": "Meet *Skydive*",
+   "chip": "Brand *new*",
+   "popups": [
+    {
+     "type": "hero",
+     "at": "OpenAI just released",
+     "icon": "assets/openai.svg",
+     "eyebrow": "New from OpenAI",
+     "title": "Skydive",
+     "sub": "A powerful new feature"
+    },
+    {
+     "type": "pills",
+     "at": "show you",
+     "items": [
+      {
+       "text": "How to use it, practically",
+       "at": "practically"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Imagine having",
+   "layout": "split",
+   "title": "An assistant that *sees*",
+   "chip": "In *real time*",
+   "popups": [
+    {
+     "type": "hero",
+     "at": "AI assistant",
+     "icon": "bot",
+     "eyebrow": "Imagine having",
+     "title": "An AI assistant"
+    },
+    {
+     "type": "checklist",
+     "at": "see your screen",
+     "items": [
+      {
+       "text": "Sees your screen",
+       "icon": "eye",
+       "at": "see your screen"
+      },
+      {
+       "text": "Navigates your apps",
+       "icon": "app-window",
+       "at": "navigate your"
+      },
+      {
+       "text": "Clicks and types",
+       "icon": "mouse-pointer-click",
+       "at": "click"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "You can use it",
+   "layout": "split",
+   "title": "Put it to *work*",
+   "chip": "Everyday *tasks*",
+   "popups": [
+    {
+     "type": "rows",
+     "at": "organize",
+     "items": [
+      {
+       "text": "Organize spreadsheets",
+       "icon": "table-2",
+       "at": "organize"
+      },
+      {
+       "text": "Update presentations",
+       "icon": "presentation",
+       "at": "update"
+      },
+      {
+       "text": "Draft emails",
+       "icon": "mail",
+       "at": "draft"
+      },
+      {
+       "text": "Learn new software",
+       "icon": "graduation-cap",
+       "at": "teach you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "So let's get",
+   "layout": "full",
+   "popups": [
+    {
+     "type": "title",
+     "at": "let's get started",
+     "lines": [
+      {
+       "text": "Set it up in",
+       "small": true
+      },
+      {
+       "text": "4 steps",
+       "accent": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Step 1",
+   "layout": "split",
+   "step": 1,
+   "title": "Open *ChatGPT*",
+   "popups": [
+    {
+     "type": "hero",
+     "at": "Open your",
+     "icon": "assets/openai.svg",
+     "eyebrow": "On your Mac",
+     "title": "ChatGPT desktop app"
+    },
+    {
+     "type": "progress",
+     "at": "make sure",
+     "title": "Make sure it's updated",
+     "label": "Checking",
+     "done": "updated",
+     "doneLabel": "Up to date"
+    }
+   ]
+  },
+  {
+   "start": "Step 2",
+   "layout": "split",
+   "step": 2,
+   "title": "Click the *Skydive* icon",
+   "popups": [
+    {
+     "type": "hero",
+     "at": "Click the",
+     "icon": "mouse-pointer-click",
+     "eyebrow": "Look for it",
+     "title": "Next to your profile"
+    },
+    {
+     "type": "tile",
+     "at": "bottom left-hand",
+     "eyebrow": "Where",
+     "title": "Bottom left"
+    }
+   ]
+  },
+  {
+   "start": "Step 3",
+   "layout": "split",
+   "step": 3,
+   "title": "Turn on *permissions*",
+   "popups": [
+    {
+     "type": "hero",
+     "at": "Follow the",
+     "icon": "shield-check",
+     "eyebrow": "Follow the instructions",
+     "title": "Enable permissions"
+    },
+    {
+     "type": "progress",
+     "at": "enable the",
+     "title": "Necessary permissions",
+     "label": "Enabling",
+     "done": "permissions",
+     "doneLabel": "Enabled"
+    }
+   ]
+  },
+  {
+   "start": "Step 4",
+   "layout": "split",
+   "step": 4,
+   "title": "Tell it what to *do*",
+   "popups": [
+    {
+     "type": "rows",
+     "at": "speaking",
+     "items": [
+      {
+       "text": "Speak your instructions",
+       "icon": "mic",
+       "at": "speaking"
+      },
+      {
+       "text": "Or type them",
+       "icon": "keyboard",
+       "at": "typing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Now here's a practical",
+   "layout": "full",
+   "popups": [
+    {
+     "type": "title",
+     "at": "practical prompt",
+     "lines": [
+      {
+       "text": "A practical prompt",
+       "small": true
+      },
+      {
+       "text": "Try this",
+       "accent": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Skydive Look at",
+   "layout": "split",
+   "title": "Say *this*",
+   "chip": "Your first *prompt*",
+   "popups": [
+    {
+     "type": "chat",
+     "at": "Skydive",
+     "name": "You",
+     "icon": "mic",
+     "eyebrow": "Talking to Skydive",
+     "items": [
+      {
+       "text": "Look at the app open on my screen.",
+       "at": "Look at"
+      },
+      {
+       "text": "Find three ways to simplify my workflow.",
+       "at": "Identify three"
+      },
+      {
+       "text": "Save time. Get more done.",
+       "at": "save time"
+      },
+      {
+       "text": "Walk me through each one, step by step.",
+       "at": "Walk me"
+      },
+      {
+       "text": "Ask me before any changes.",
+       "me": true,
+       "at": "ask for my"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Now here's where",
+   "layout": "full",
+   "popups": [
+    {
+     "type": "title",
+     "at": "where it gets",
+     "lines": [
+      {
+       "text": "Here's where it gets",
+       "small": true
+      },
+      {
+       "text": "Exciting",
+       "accent": true
+      }
+     ],
+     "until": "You can follow"
+    },
+    {
+     "type": "title",
+     "at": "simply saying",
+     "lines": [
+      {
+       "text": "Then simply say",
+       "small": true
+      },
+      {
+       "text": "Demonstrate that",
+       "accent": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Here's my challenge",
+   "layout": "split",
+   "title": "Your challenge *today*",
+   "chip": "One *task*",
+   "popups": [
+    {
+     "type": "checklist",
+     "at": "Identify one",
+     "items": [
+      {
+       "text": "Pick one repetitive task",
+       "icon": "repeat",
+       "at": "Identify one"
+      },
+      {
+       "text": "Let Skydive help you",
+       "icon": "sparkles",
+       "at": "let Skydive"
+      },
+      {
+       "text": "Share it in our community",
+       "icon": "users",
+       "at": "come back into"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": "Remember the real",
+   "layout": "full",
+   "popups": [
+    {
+     "type": "title",
+     "at": "the real power",
+     "lines": [
+      {
+       "text": "The real power of AI",
+       "small": true
+      },
+      {
+       "text": "Your time back",
+       "accent": true
+      }
+     ],
+     "until": "what only you"
+    },
+    {
+     "type": "title",
+     "at": "what only you",
+     "lines": [
+      {
+       "text": "So you can do",
+       "small": true
+      },
+      {
+       "text": "What only you can",
+       "accent": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

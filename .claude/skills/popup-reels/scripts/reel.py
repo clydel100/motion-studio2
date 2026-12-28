@@ -119,11 +119,23 @@ def prep(a):
     segs, _ = WhisperModel(a.model, device="cpu", compute_type="int8").transcribe(
         np.frombuffer(raw, np.float32), word_timestamps=True, vad_filter=True)
     words = [dict(text=w.word.strip(), start=round(w.start, 3), end=round(w.end, 3)) for s in segs for w in s.words]
+    words = join_hyphens(words)
     (work / "words.json").write_text(json.dumps(words, indent=0))
     head = find_head(work, n)
     (work / "meta.json").write_text(json.dumps(dict(frames=n, duration=n / FPS, head=head)))
     print(f"{n} frames, {n / FPS:.1f}s. Head: { {k: round(v) for k, v in head.items()} }")
     show_words(words)
+
+
+def join_hyphens(words):
+    """Whisper splits "step-by-step" into "step", "-by", "-step"; put such words back together."""
+    out = []
+    for w in words:
+        if w["text"].startswith("-") and len(w["text"]) > 1 and out:
+            out[-1].update(text=out[-1]["text"] + w["text"], end=w["end"])
+        else:
+            out.append(dict(w))
+    return out
 
 
 def show_words(words):
@@ -217,6 +229,15 @@ def resolve(plan, words, dur):
 
 
 def captions(words, fix):
+    for wrong, right in fix.items():  # phrases of several words, such as "chat GPT" -> "ChatGPT"
+        want = [norm(x) for x in wrong.split()]
+        i = 0
+        while len(want) > 1 and i <= len(words) - len(want):
+            run = words[i:i + len(want)]
+            if [norm(w["text"]) for w in run] == want:
+                tail = re.search(r"\W*$", run[-1]["text"]).group()
+                words = words[:i] + [dict(text=right + tail, start=run[0]["start"], end=run[-1]["end"])] + words[i + len(want):]
+            i += 1
     out, cur = [], []
     for i, w in enumerate(words):
         bare = re.sub(r"^\W+|\W+$", "", w["text"])
@@ -386,8 +407,13 @@ def build(a):
         print()
     mix(plan, sfx, work, dur)
     shutil.copytree(SKILL / "engine", work, dirs_exist_ok=True)
+    head = dict(meta["head"], **plan.get("head", {}))
+    # A head near the top leaves no space for titles behind it: move the picture down and extend the background up.
+    room = plan.get("headroom", int(min(420, 560 - head["top"])) if head["top"] < 430 else 0)
+    strip = max(8, int(head["top"] * .55))
+    head.update(top=head["top"] + room, bottom=head["bottom"] + room)
     payload = dict(plan=plan, brand=brand, icons=icons, captions=captions(words, plan.get("fix", {})),
-                   head=dict(meta["head"], **plan.get("head", {})), duration=dur, frames=meta["frames"], fps=FPS, mattes=sorted(need))
+                   head=head, room=room, strip=strip, duration=dur, frames=meta["frames"], fps=FPS, mattes=sorted(need))
     (work / "data.js").write_text("window.REEL = " + json.dumps(payload) + ";")
     print("Scenes:")
     for i, s in enumerate(plan["scenes"]):

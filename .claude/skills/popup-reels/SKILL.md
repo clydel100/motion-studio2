@@ -72,7 +72,7 @@ python3 $S/reel.py render NAME    # out/NAME.mp4, 1080x1920, 30 fps
 
 A one-minute reel takes several minutes, so run it in the background. Send the user the MP4, and offer a caption. Do not post it anywhere unless they ask. `work/` holds the footage and is not committed; never commit videos of people to a public repository, and ask first for a private one. Add finished reels to `.gitignore`.
 
-Options in the plan: `"music": "audio/track.wav"` with `"musicVolume": 0.12` (ducks under the voice; only use music the user has rights to), `"sfx": 0` to silence effects, `"captionY"` to move full-screen captions, `"head": {"cx": 540}` to correct framing.
+Options in the plan: `"music": "audio/track.wav"` with `"musicVolume": 0.12` (ducks under the voice; only use music the user has rights to), `"sfx": 0` to silence effects, `"captionY"` to move full-screen captions, `"head": {"cx": 540}` to correct framing. If the head is near the top of the frame, the picture is moved down and the background extended upward so titles fit; set `"headroom"` (pixels, 0 to turn off) if that looks wrong. `fix` also takes phrases, such as `"chat GPT": "ChatGPT"`.
 
 ## Copying a reel the user shares
 
