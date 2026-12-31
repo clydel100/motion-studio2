@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>AI tutor carousel</title>
+<style>
+@font-face{font-family:Montserrat;src:url(../../fonts/Montserrat-Variable-latin.woff2);font-weight:100 900}
+:root{--navy:#051021;--gold:#FCD17A;--white:#fff;--slate:#38516A;--mist:#EAF0F5;--silver:#B6C7D7}
+*{box-sizing:border-box;margin:0}
+body{font:400 40px/1.5 Montserrat,Arial;background:var(--navy);width:8640px;display:flex;position:relative}
+.s{width:1080px;height:1350px;position:relative;padding:80px;overflow:hidden;color:var(--white);flex:none}
+.s>*{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:22px;font-weight:700;font-size:28px;line-height:1}
+header img{width:78px}
+header span:last-child{margin-left:auto;color:var(--silver);font-weight:400}
+h1{font-size:112px;line-height:1.06;letter-spacing:-.03em;font-weight:700;margin-top:150px;text-wrap:balance}
+h1 b{font-weight:700;color:var(--gold);display:block;margin-top:.12em}
+.sub{font-size:42px;line-height:1.45;margin-top:52px;max-width:820px;color:var(--mist)}
+h2{font-size:76px;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin-top:76px;text-wrap:balance}
+.p{background:var(--mist);color:var(--navy);border-radius:28px;padding:48px 50px;margin-top:48px;font-size:39px;line-height:1.5}
+.p p+p{margin-top:24px}
+mark{background:var(--gold);color:var(--navy);font-weight:700;padding:2px 10px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.try{margin-top:36px;font-size:34px;line-height:1.4;color:var(--mist)}
+.try b{color:var(--gold);font-weight:700}
+.end{background:var(--mist);color:var(--navy)}
+.end .logo{width:560px;display:block;margin:30px 0 0}
+.end h2{font-size:88px;margin-top:100px}
+.end p{font-size:40px;color:var(--slate);margin-top:44px;max-width:860px}
+.end p.go{color:var(--navy);font-weight:700}
+.s>svg{position:absolute;left:0;bottom:0;z-index:0}
+p{text-wrap:pretty}
+</style>
+<body>
+<section class="s"><header><img src="../../assets/catalyst/gold-icon.png" alt=""><span>Catalyst Creative AI</span><span>Clyde Lewis</span></header>
+<h1>Turn Claude into your<b>personal tutor.</b></h1>
+<p class="sub">Six prompts to help you learn a new skill from zero, starting with your next 4 hours.</p></section>
+<script>
+const P=[
+["Learn the useful part in 4 hours",["We have 4 hours together, then you’re gone. Get me to where I can really use <mark>skill</mark>.","Leave out theory I can’t apply. No long lists.","Give me three things: what to learn first, what to ignore, and the one exercise that moves me furthest."],"reading your own profit and loss statement."],
+["Practice on a real mistake",["Skip the lecture on <mark>concept</mark>. Put me in a real situation where I need it and could get it wrong.","When I slip, ask a question that leads me to the flaw in my thinking.","Hold the answer until I’ve tried twice. Repeat until it comes easily."],"explaining a price increase to a client."],
+["Make the confusing part click",["I’m lost on this: <mark>paste it here</mark>","Find the one sentence that unlocks the rest. Explain only that, with an everyday comparison and no technical words.","Then ask 3 questions that prove I understand. Wait until I get all three."],"the setup guide you keep closing."],
+["Get a 7-day plan for your goal",["My goal is <mark>goal</mark>. I need <mark>skill</mark> to get <mark>specific result</mark> by <mark>deadline</mark>. I already know <mark>what you know</mark>.","Plan 7 days. Each day: one 45-minute task, how I’ll know I did it right, and what to skip.","If the plan won’t get me there, rework it until it does."],"sending your first email campaign."],
+["Find the gaps you can’t see",["I think I know <mark>skill</mark>. Test that.","Ask 5 questions that sound easy but catch people who only know the surface.","After each answer, tell me what’s missing from my basics. If I’m being shallow, say so."],"where your ad budget goes each month."],
+["Teach it back, Feynman style",["I just studied <mark>topic</mark>. I’ll explain it in plain words, as if to a beginner.","Catch me when I use a term I can’t define, skip a step or oversimplify until it’s wrong.","At the end, tell me which slips matter most. That’s what I’ll study next."],"the process only you know how to do."]];
+P.forEach(([h,p,t],i)=>document.write(`<section class="s"><header><img src="../../assets/catalyst/gold-icon.png" alt=""><span>Catalyst Creative AI</span><span>${i+1} of 6</span></header><h2>${h}</h2><div class="p">${p.map(x=>`<p>${x}</p>`).join('')}</div><p class="try"><b>Try it with</b> ${t}</p></section>`));
+</script>
+<section class="s end"><img class="logo" src="../../assets/catalyst/primary-logo.png" alt="Catalyst Creative AI">
+<h2>Leverage AI, but don’t let AI leverage you.</h2>
+<p>AI can sound sure and still be wrong. Check facts and numbers with a source you trust.</p>
+<p class="go">Save this. Start with prompt 1 today.</p></section>
+<script>
+// One ridge climbs across all eight slides, so each swipe continues the line. [x, height from bottom]
+const R=[[0,70],[330,190],[520,130],[860,250],[1230,90],[1500,140],[1720,80],[2050,150],[2330,85],[2700,155],[2950,95],[3330,165],[3600,100],[3930,160],[4200,95],[4560,170],[4800,110],[5180,165],[5420,105],[5800,170],[6030,110],[6420,175],[6660,115],[7060,175],[7330,110],[7700,215],[7850,175],[8330,262],[8640,120]];
+document.querySelectorAll('.s').forEach((s,i)=>{const pts=R.map(([x,h])=>`${x-i*1080},${400-h}`).join(' '),end=i==7;
+s.insertAdjacentHTML('beforeend',`<svg width="1080" height="400" viewBox="0 0 1080 400"><polygon points="${-i*1080},400 ${pts} ${8640-i*1080},400" fill="${end?'#051021':'#0E1F35'}"/><polyline points="${pts}" fill="none" stroke="#FCD17A" stroke-width="5" stroke-linejoin="miter"/></svg>`)});
+</script></body></html>
